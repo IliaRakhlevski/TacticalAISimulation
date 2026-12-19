@@ -1,0 +1,16 @@
+# Build output
+bin/
+obj/
+x64/
+*.exe
+*.pdb
+*.ilk
+*.obj
+*.iobj
+*.ipdb
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.aps
