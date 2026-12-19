@@ -145,13 +145,15 @@ void Renderer::DrawUnit(HDC dc, const Unit& unit, bool showPlan) const
     if (!unit.Alive())
         return;
 
-    // planned path
-    if (showPlan && !unit.Waypoints().empty())
+    // planned path: the point the unit drives to now, then the rest of the route
+    if (showPlan && unit.IsMoving())
     {
         auto pen = gdi::MakePen(1, color);
         gdi::Select sp(dc, pen.get());
         POINT p = ToScreen(unit.Position());
         ::MoveToEx(dc, p.x, p.y, nullptr);
+        POINT d = ToScreen(unit.Destination());
+        ::LineTo(dc, d.x, d.y);
         for (Cell c : unit.Waypoints())
         {
             POINT q = ToScreen(CellCenter(c));

@@ -94,6 +94,13 @@
     <ClInclude Include="src\TeamAI.h" />
     <ClInclude Include="src\Unit.h" />
     <ClInclude Include="src\World.h" />
+    <ClInclude Include="src\resource.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="src\TacticalAISimulation.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="res\app.ico" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

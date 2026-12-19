@@ -50,7 +50,9 @@ namespace sim
         int   Health() const           { return health_; }
         Bullet&       GetBullet()      { return bullet_; }
         const Bullet& GetBullet() const { return bullet_; }
-        const std::deque<Cell>& Waypoints() const { return waypoints_; }
+        bool  IsMoving() const         { return motion_ == Motion::Moving; }
+        Vec2  Destination() const      { return dest_; }   // the point it drives to now
+        const std::deque<Cell>& Waypoints() const { return waypoints_; }   // the points after it
 
         // Set when a bullet hits the unit; the team AI reads and clears it.
         bool  WasHit() const           { return wasHit_; }
