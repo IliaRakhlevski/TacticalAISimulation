@@ -117,6 +117,8 @@ one step is 40 ms, 25 steps per second. The numbers are in `Constants.h`, the de
 
 ## Architecture
 
+![Overview: the UI thread and the simulation thread share the world under a mutex; the game logic does not depend on the window](docs/images/overview.png)
+
 | File | Role |
 |------|------|
 | `Grid` | Map, regions, line of sight |
